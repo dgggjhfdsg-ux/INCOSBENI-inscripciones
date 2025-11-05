@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carreras - INCOS Beni</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="carreras.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                INCOS BENI
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="carreras.html" class="nav-active">Carreras</a></li>
+                <li><a href="requisitos.html">Requisitos</a></li>
+                <li><a href="inscripcion.html">Inscripción</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION ESPECÍFICO PARA CARRERAS -->
+        <section class="hero-carreras">
+            <div class="container">
+                <h1>Descubre Tu Futuro Profesional</h1>
+                <p class="hero-subtitle">Elige entre nuestras carreras técnicas diseñadas para el mercado laboral actual</p>
+                <div class="filtro-carreras">
+                    <input type="text" id="buscadorCarreras" placeholder="🔍 Buscar carrera por nombre...">
+                    <select id="filtroTurno">
+                        <option value="">Todos los turnos</option>
+                        <option value="mañana">Turno Mañana</option>
+                        <option value="tarde">Turno Tarde</option>
+                        <option value="noche">Turno Noche</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- LISTADO DE CARRERAS -->
+        <section class="carreras-lista">
+            <div class="container">
+                <div class="carreras-grid" id="gridCarreras">
+                    <!-- Las carreras se cargan dinámicamente con JavaScript -->
+                </div>
+                
+                <!-- ESTADÍSTICAS -->
+                <div class="estadisticas-carreras">
+                    <div class="estadistica">
+                        <span class="numero" id="totalCarreras">0</span>
+                        <span class="label">Carreras Disponibles</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="numero" id="estudiantesActivos">0</span>
+                        <span class="label">Estudiantes Activos</span>
+                    </div>
+                    <div class="estadistica">
+                        <span class="numero">98%</span>
+                        <span class="label">Inserción Laboral</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPARADOR DE CARRERAS -->
+        <section class="comparador">
+            <div class="container">
+                <h2>¿No Sabes Qué Carrera Elegir?</h2>
+                <p>Compara nuestras carreras y encuentra la perfecta para ti</p>
+                <div class="comparador-grid" id="comparadorGrid">
+                    <!-- Se llena con JavaScript -->
+                </div>
+                <button class="btn-secundario" onclick="abrirAsesoramiento()">
+                    ¿Necesitas ayuda para elegir?
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 INCOS Beni - Sistema de Inscripciones Automatizado</p>
+        </div>
+    </footer>
+
+    <!-- MODAL PARA DETALLES DE CARRERA -->
+    <div id="modalCarrera" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <div id="modalBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="carreras.js"></script>
+</body>
+</html>

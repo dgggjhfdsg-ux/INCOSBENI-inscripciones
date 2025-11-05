@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - INCOS Beni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                INCOS BENI
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="carreras.html">Carreras</a></li>
+                <li><a href="requisitos.html">Requisitos</a></li>
+                <li><a href="inscripcion.html" class="nav-active">Inscripción</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-inscripcion">
+            <div class="container">
+                <h1>Formulario de Inscripción</h1>
+                <p class="hero-subtitle">Completa tus datos en 4 simples pasos</p>
+                
+                <!-- Barra de Progreso -->
+                <div class="barra-progreso">
+                    <div class="progreso-pasos">
+                        <div class="paso activo" data-paso="1">
+                            <div class="circulo-paso">1</div>
+                            <span>Datos Personales</span>
+                        </div>
+                        <div class="paso" data-paso="2">
+                            <div class="circulo-paso">2</div>
+                            <span>Elección de Carrera</span>
+                        </div>
+                        <div class="paso" data-paso="3">
+                            <div class="circulo-paso">3</div>
+                            <span>Documentos</span>
+                        </div>
+                        <div class="paso" data-paso="4">
+                            <div class="circulo-paso">4</div>
+                            <span>Confirmación</span>
+                        </div>
+                    </div>
+                    <div class="linea-progreso">
+                        <div class="progreso-completado" id="progresoCompletado"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="formulario-inscripcion">
+            <div class="container">
+                <form id="formInscripcion" class="formulario-multipaso">
+                    <!-- PASO 1: Datos Personales -->
+                    <div class="paso-formulario activo" id="paso1">
+                        <h2>Datos Personales</h2>
+                        <p>Información básica para tu registro</p>
+                        
+                        <div class="grupo-campos">
+                            <div class="campo">
+                                <label for="nombres">Nombres Completos *</label>
+                                <input type="text" id="nombres" name="nombres" required 
+                                       placeholder="Ej: Juan Carlos"
+                                       onblur="validarCampo(this, 'texto')">
+                                <div class="mensaje-error" id="error-nombres"></div>
+                            </div>
+                            
+                            <div class="campo">
+                                <label for="apellidos">Apellidos Completos *</label>
+                                <input type="text" id="apellidos" name="apellidos" required
+                                       placeholder="Ej: Pérez López"
+                                       onblur="validarCampo(this, 'texto')">
+                                <div class="mensaje-error" id="error-apellidos"></div>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campos">
+                            <div class="campo">
+                                <label for="ci">Carnet de Identidad *</label>
+                                <input type="text" id="ci" name="ci" required
+                                       placeholder="Solo números, ej: 1234567"
+                                       onblur="validarCampo(this, 'ci')">
+                                <div class="mensaje-error" id="error-ci"></div>
+                            </div>
+                            
+                            <div class="campo">
+                                <label for="expedido">Expedido en *</label>
+                                <select id="expedido" name="expedido" required>
+                                    <option value="">Seleccione departamento</option>
+                                    <option value="BN">Beni</option>
+                                    <option value="LP">La Paz</option>
+                                    <option value="SC">Santa Cruz</option>
+                                    <option value="CB">Cochabamba</option>
+                                    <option value="OR">Oruro</option>
+                                    <option value="PT">Potosí</option>
+                                    <option value="TJ">Tarija</option>
+                                    <option value="CH">Chuquisaca</option>
+                                    <option value="PD">Pando</option>
+                                </select>
+                                <div class="mensaje-error" id="error-expedido"></div>
+                            </div>
+                        </div>
+
+                        <div class="grupo-campos">
+                            <div class="campo">
+                                <label for="fecha_nacimiento">Fecha de Nacimiento *</label>
+                                <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required
+                                       onblur="validarEdad(this)">
+                                <div class="mensaje-error" id="error-fecha_nacimiento"></div>
+                            </div>
+                            
+                            <div class="campo">
+                                <label for="telefono">Teléfono / Celular *</label>
+                                <input type="tel" id="telefono" name="telefono" required
+                                       placeholder="Ej: 71234567"
+                                       onblur="validarCampo(this, 'telefono')">
+                                <div class="mensaje-error" id="error-telefono"></div>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required
+                                   placeholder="ejemplo@correo.com"
+                                   onblur="validarCampo(this, 'email')">
+                            <div class="mensaje-error" id="error-email"></div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" class="btn-siguiente" onclick="siguientePaso(2)">
+                                Siguiente Paso →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2: Elección de Carrera -->
+                    <div class="paso-formulario" id="paso2">
+                        <h2>Elección de Carrera</h2>
+                        <p>Selecciona la carrera y turno de tu preferencia</p>
+                        
+                        <div class="campo">
+                            <label for="carrera">Carrera de Interés *</label>
+                            <select id="carrera" name="carrera" required onchange="actualizarInfoCarrera()">
+                                <option value="">Seleccione una carrera</option>
+                                <option value="informatica">Técnico Superior en Informática</option>
+                                <option value="contabilidad">Técnico Superior en Contabilidad</option>
+                                <option value="administracion">Técnico Superior en Administración</option>
+                                <option value="electronica">Técnico Superior en Electrónica</option>
+                            </select>
+                            <div class="mensaje-error" id="error-carrera"></div>
+                        </div>
+
+                        <div id="info-carrera" class="info-carrera" style="display: none;">
+                            <div class="info-carrera-content">
+                                <h4>Información de la Carrera</h4>
+                                <div id="detalles-carrera"></div>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="turno">Turno Preferido *</label>
+                            <select id="turno" name="turno" required>
+                                <option value="">Seleccione turno</option>
+                                <option value="mañana">Mañana (7:00 - 12:00)</option>
+                                <option value="tarde">Tarde (13:00 - 18:00)</option>
+                                <option value="noche">Noche (18:30 - 21:30)</option>
+                            </select>
+                            <div class="mensaje-error" id="error-turno"></div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="anio_ingreso">Año de Ingreso *</label>
+                            <select id="anio_ingreso" name="anio_ingreso" required>
+                                <option value="">Seleccione año</option>
+                                <option value="2024">2024</option>
+                                <option value="2025">2025</option>
+                            </select>
+                            <div class="mensaje-error" id="error-anio_ingreso"></div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" class="btn-anterior" onclick="anteriorPaso(1)">
+                                ← Anterior
+                            </button>
+                            <button type="button" class="btn-siguiente" onclick="siguientePaso(3)">
+                                Siguiente Paso →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 3: Documentos -->
+                    <div class="paso-formulario" id="paso3">
+                        <h2>Documentación</h2>
+                        <p>Sube las copias digitales de tus documentos</p>
+                        
+                        <div class="documentos-upload">
+                            <div class="documento-upload">
+                                <label for="foto_carnet">Fotocopia de Carnet de Identidad *</label>
+                                <p class="descripcion-documento">Ambos lados, en un solo archivo PDF o imagen</p>
+                                <input type="file" id="foto_carnet" name="foto_carnet" 
+                                       accept=".pdf,.jpg,.jpeg,.png" required
+                                       onchange="validarArchivo(this, 5)">
+                                <div class="mensaje-error" id="error-foto_carnet"></div>
+                            </div>
+
+                            <div class="documento-upload">
+                                <label for="certificado_bachiller">Certificado de Bachiller *</label>
+                                <p class="descripcion-documento">Certificado de conclusión de estudios</p>
+                                <input type="file" id="certificado_bachiller" name="certificado_bachiller"
+                                       accept=".pdf,.jpg,.jpeg,.png" required
+                                       onchange="validarArchivo(this, 5)">
+                                <div class="mensaje-error" id="error-certificado_bachiller"></div>
+                            </div>
+
+                            <div class="documento-upload">
+                                <label for="fotos">Fotografías 4x4 *</label>
+                                <p class="descripcion-documento">4 fotografías fondo azul (puedes subir una)</p>
+                                <input type="file" id="fotos" name="fotos"
+                                       accept=".jpg,.jpeg,.png" required
+                                       onchange="validarArchivo(this, 2)">
+                                <div class="mensaje-error" id="error-fotos"></div>
+                            </div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" class="btn-anterior" onclick="anteriorPaso(2)">
+                                ← Anterior
+                            </button>
+                            <button type="button" class="btn-siguiente" onclick="siguientePaso(4)">
+                                Siguiente Paso →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PASO 4: Confirmación -->
+                    <div class="paso-formulario" id="paso4">
+                        <h2>Confirmación Final</h2>
+                        <p>Revisa que toda tu información sea correcta</p>
+                        
+                        <div class="resumen-inscripcion">
+                            <div class="resumen-seccion">
+                                <h3>Datos Personales</h3>
+                                <div id="resumen-personal"></div>
+                            </div>
+                            
+                            <div class="resumen-seccion">
+                                <h3>Información Académica</h3>
+                                <div id="resumen-academico"></div>
+                            </div>
+                            
+                            <div class="resumen-seccion">
+                                <h3>Documentos Subidos</h3>
+                                <div id="resumen-documentos"></div>
+                            </div>
+                        </div>
+
+                        <div class="terminos-condiciones">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="acepto_terminos" name="acepto_terminos" required>
+                                <span class="checkmark"></span>
+                                Acepto los <a href="#" target="_blank">términos y condiciones</a> y el 
+                                <a href="#" target="_blank">reglamento interno</a> del INCOS Beni *
+                            </label>
+                            <div class="mensaje-error" id="error-terminos"></div>
+                        </div>
+
+                        <div class="acciones-formulario">
+                            <button type="button" class="btn-anterior" onclick="anteriorPaso(3)">
+                                ← Anterior
+                            </button>
+                            <button type="submit" class="btn-enviar" id="btnEnviar">
+                                ✅ Completar Inscripción
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Confirmación -->
+    <div id="modalConfirmacion" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <div class="modal-body" id="modalConfirmacionBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 INCOS Beni - Sistema de Inscripciones Automatizado</p>
+        </div>
+    </footer>
+
+    <script src="general.js"></script>
+    <script src="form.js"></script>
+</body>
+</html>

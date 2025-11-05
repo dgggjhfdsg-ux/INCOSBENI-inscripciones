@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - INCOS Beni</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                INCOS BENI
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="carreras.html">Carreras</a></li>
+                <li><a href="requisitos.html">Requisitos</a></li>
+                <li><a href="inscripcion.html">Inscripción</a></li>
+                <li><a href="contacto.html" class="nav-active">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-contacto">
+            <div class="container">
+                <h1>Contacto y Soporte</h1>
+                <p class="hero-subtitle">Estamos aquí para ayudarte en todo tu proceso de inscripción</p>
+            </div>
+        </section>
+
+        <section class="contacto-contenido">
+            <div class="container">
+                <div class="contacto-grid">
+                    <!-- Información de Contacto -->
+                    <div class="info-contacto">
+                        <h2>📞 Información de Contacto</h2>
+                        
+                        <div class="contacto-item">
+                            <div class="contacto-icon">🏫</div>
+                            <div class="contacto-details">
+                                <h3>Dirección</h3>
+                                <p>Calle 9 de abril esq. Maria Luiza Vieira<br>Trinidad, Beni, Bolivia</p>
+                            </div>
+                        </div>
+
+                        <div class="contacto-item">
+                            <div class="contacto-icon">📞</div>
+                            <div class="contacto-details">
+                                <h3>Teléfonos</h3>
+                                <p>+591 3-4621234<br>+591 3-4625678</p>
+                            </div>
+                        </div>
+
+                        <div class="contacto-item">
+                            <div class="contacto-icon">📧</div>
+                            <div class="contacto-details">
+                                <h3>Correo Electrónico</h3>
+                                <p>inscripciones@incosbeni.edu.bo<br>info@incosbeni.edu.bo</p>
+                            </div>
+                        </div>
+
+                        <div class="contacto-item">
+                            <div class="contacto-icon">🕒</div>
+                            <div class="contacto-details">
+                                <h3>Horario de Atención</h3>
+                                <p>Lunes a Viernes: 7:30 - 12:00 / 14:30 - 18:00<br>Sábados: 8:00 - 12:00</p>
+                            </div>
+                        </div>
+
+                        <!-- Mapa -->
+                        <div class="mapa-container">
+                            <h3>📍 Ubicación</h3>
+                            <div class="mapa-placeholder">
+                                <div class="mapa-mock">
+                                    <div class="mapa-point">
+                                        <div class="pulse"></div>
+                                        <span>INCOS Beni</span>
+                                    </div>
+                                </div>
+                                <p class="mapa-nota">Mapa interactivo - Nuestra ubicación en Trinidad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Contacto -->
+                    <div class="formulario-contacto">
+                        <h2>✉️ Envíanos un Mensaje</h2>
+                        <p>¿Tienes alguna duda? Escríbenos y te responderemos pronto.</p>
+                        
+                        <form id="formContacto">
+                            <div class="campo">
+                                <label for="nombre_contacto">Nombre Completo *</label>
+                                <input type="text" id="nombre_contacto" name="nombre_contacto" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="email_contacto">Correo Electrónico *</label>
+                                <input type="email" id="email_contacto" name="email_contacto" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefono_contacto">Teléfono / Celular</label>
+                                <input type="tel" id="telefono_contacto" name="telefono_contacto">
+                            </div>
+
+                            <div class="campo">
+                                <label for="asunto">Asunto *</label>
+                                <select id="asunto" name="asunto" required>
+                                    <option value="">Seleccione un asunto</option>
+                                    <option value="inscripcion">Consulta sobre Inscripción</option>
+                                    <option value="carreras">Información de Carreras</option>
+                                    <option value="pagos">Problemas con Pagos</option>
+                                    <option value="documentos">Documentación Requerida</option>
+                                    <option value="tecnico">Problema Técnico con el Sistema</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="mensaje">Mensaje *</label>
+                                <textarea id="mensaje" name="mensaje" rows="5" 
+                                          placeholder="Describe tu consulta o problema en detalle..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-principal">
+                                📤 Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Preguntas Frecuentes de Contacto -->
+                <section class="faq-contacto">
+                    <h2>❓ Preguntas Frecuentes de Contacto</h2>
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <h3>¿Cuánto tiempo tardan en responder?</h3>
+                            <p>Generalmente respondemos dentro de las 24 horas hábiles. Para urgencias, llama a nuestros teléfonos.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>¿Puedo visitar las instalaciones?</h3>
+                            <p>Sí, estamos abiertos de lunes a viernes de 7:30 a 18:00. Te recomendamos agendar una cita.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>¿Hay algún costo por la asesoría?</h3>
+                            <p>No, toda la asesoría para inscripción es completamente gratuita.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h3>¿Atienden en fines de semana?</h3>
+                            <p>Solo sábados en la mañana de 8:00 a 12:00 para consultas generales.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Soporte Técnico -->
+                <section class="soporte-tecnico">
+                    <h2>🛠️ Soporte Técnico</h2>
+                    <p>Si tienes problemas con el sistema de inscripción en línea</p>
+                    
+                    <div class="soporte-opciones">
+                        <div class="soporte-item">
+                            <div class="soporte-icon">💻</div>
+                            <h3>Problemas con el Formulario</h3>
+                            <p>Si no puedes completar algún paso del formulario de inscripción</p>
+                            <button class="btn-secundario" onclick="abrirSoporte('formulario')">
+                                Reportar Problema
+                            </button>
+                        </div>
+
+                        <div class="soporte-item">
+                            <div class="soporte-icon">📁</div>
+                            <h3>Problemas con Documentos</h3>
+                            <p>Si tienes dificultades para subir tus documentos al sistema</p>
+                            <button class="btn-secundario" onclick="abrirSoporte('documentos')">
+                                Necesito Ayuda
+                            </button>
+                        </div>
+
+                        <div class="soporte-item">
+                            <div class="soporte-icon">💳</div>
+                            <h3>Problemas con Pagos</h3>
+                            <p>Si no recibiste tu código de pago o tienes problemas con el depósito</p>
+                            <button class="btn-secundario" onclick="abrirSoporte('pagos')">
+                                Consultar Pago
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 INCOS Beni - Sistema de Inscripciones Automatizado</p>
+        </div>
+    </footer>
+
+    <script src="general.js"></script>
+    <script>
+        // Script específico para la página de contacto
+        document.addEventListener('DOMContentLoaded', function() {
+            const formContacto = document.getElementById('formContacto');
+            
+            formContacto.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulación de envío
+                const btn = this.querySelector('button[type="submit"]');
+                const originalText = btn.textContent;
+                
+                btn.textContent = 'Enviando...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('✅ Mensaje enviado correctamente. Te contactaremos pronto.');
+                    formContacto.reset();
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }, 2000);
+            });
+
+            // Efecto en items de contacto
+            const contactoItems = document.querySelectorAll('.contacto-item');
+            contactoItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(10px)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                });
+            });
+        });
+
+        function abrirSoporte(tipo) {
+            const asuntos = {
+                'formulario': 'Problema con Formulario de Inscripción',
+                'documentos': 'Problema con Subida de Documentos',
+                'pagos': 'Problema con Sistema de Pagos'
+            };
+            
+            document.getElementById('asunto').value = 'tecnico';
+            document.getElementById('mensaje').value = `Necesito ayuda con: ${asuntos[tipo]}\n\nDescripción del problema: `;
+            document.getElementById('mensaje').focus();
+            
+            // Scroll suave al formulario
+            document.querySelector('.formulario-contacto').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
